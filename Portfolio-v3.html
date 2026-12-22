@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Burchiba Kichu | Portfolio</title>
+<meta name="description" content="Personal portfolio of Burchiba Kichu — B.Tech CSE (AI & ML) student at NIELIT Kohima, freelance full-stack web developer, and AI builder.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9ff;--fg:#141b3c;--card:#fff;--line:#d5dcf2;--blue:#2f4ee0;--on:#fff;--sun:#ffd23f;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10162f;--fg:#eef1ff;--card:#1a2244;--line:#313c6b;--blue:#9badff;--on:#10162f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10162f;--fg:#eef1ff;--card:#1a2244;--line:#313c6b;--blue:#9badff;--on:#10162f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05;margin:0 0 16px}
+h1{font-size:clamp(2.8rem,9vw,6rem);font-weight:800}h2{font-size:2.2rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.w{max-width:1000px;margin:auto;padding:0 20px}
+nav{display:flex;gap:18px;align-items:center;min-height:62px;flex-wrap:wrap}
+nav b{margin-right:auto}a{color:var(--blue)}nav a{text-decoration:none;color:var(--fg)}
+button,.btn{font:inherit;cursor:pointer;border:2px solid var(--blue);background:none;color:var(--fg);padding:8px 16px;border-radius:8px;text-decoration:none}
+.primary,button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+#menu{display:none}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+#pitch{font-size:1.3rem;border-left:8px solid var(--sun);padding-left:16px;max-width:34em;min-height:3.2em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.about-text{max-width:46em}
+.about-text p{margin:0 0 16px}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat-card b{display:block;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--blue);margin-bottom:4px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+article div{padding:18px}.art{height:140px;background:var(--c);display:grid;place-items:center;font-size:3rem;padding:0}
+article p{margin:0 0 10px}article a{font-weight:600;text-decoration:none}
+details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:640px){#menu{display:block}#links{display:none;width:100%;flex-direction:column;padding-bottom:12px}#links.open{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="w">
+<b data-me="name"></b>
+<button id="menu" aria-expanded="false">Menu</button>
+<span id="links" class="row" style="margin:0;align-items:center"><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#contact">Contact</a><button id="theme">Change theme</button></span>
+</nav></header>
+<main class="w">
+<section>
+<h1>Hi, I’m <span data-me="name"></span>.</h1>
+<p data-me="role"></p>
+<div class="row" id="services"></div>
+<p id="pitch" aria-live="polite"></p>
+<div class="row"><a class="btn primary" href="#work">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+</section>
+<section id="about">
+<h2>About me</h2>
+<div class="about-text" id="about-copy"></div>
+<div class="about-grid">
+  <div class="stat-card"><b>Education</b>B.Tech CSE (AI &amp; ML), 1st Year — NIELIT Kohima</div>
+  <div class="stat-card"><b>Location</b>Kohima, Nagaland, India</div>
+  <div class="stat-card"><b>Freelancing</b>Full-stack web &amp; AI builder on Contra &amp; Fiverr</div>
+  <div class="stat-card"><b>Focus Areas</b>Web Apps, Local AI / RAG, Cybersecurity &amp; UI</div>
+</div>
+</section>
+<section id="skills"><h2>Skills</h2><div id="skilllist"></div></section>
+<section id="work"><h2>Projects</h2><div class="row" id="filters"></div><div class="grid" id="projects"></div></section>
+<section id="contact"><h2>Let’s work together</h2><p>I’m open to internships, hackathons, and freelance web or AI projects.</p>
+<div class="row"><a class="btn primary" id="mail">Email me</a><button id="copy">Copy email</button></div><p id="status" role="status"></p></section>
+</main>
+<script>
+// PERSONAL DETAILS
+const me={
+  name:"Burchiba Kichu",
+  role:"B.Tech CSE (AI & ML) student at NIELIT Kohima and freelance full-stack web developer & AI builder.",
+  about:[
+    "I’m a 20-year-old developer based in Kohima, Nagaland, currently pursuing my first-year B.Tech in Computer Science and Engineering (AI & ML) at NIELIT Kohima. I love turning practical ideas into fast, working products—whether that’s a responsive web app, a local AI assistant, or a cybersecurity tool.",
+    "On the web side, I build full-stack applications with separated HTML, CSS, and JavaScript alongside Python (FastAPI/Flask), PHP, Node.js, MySQL, and MongoDB Atlas, deploying live projects on Vercel and Railway. On the AI side, I experiment with local models via Ollama (Qwen 2.5, Llama 3), Groq API, and hybrid RAG pipelines with ChromaDB and BM25.",
+    "Outside of classes, I actively build for hackathons—such as WeMakeDevs & AWS Builder Center Winter Hacks (Holiday Proof) and a two-day cybersecurity hackathon (BreachPoint / ScamLens)—and take on freelance web development and digital banner design projects on Contra and Fiverr. I’m always open to internships, collaborations, and interesting freelance work."
+  ],
+  email:"burchibakichu7@gmail.com"
+};
+
+const services={
+  "Full-stack web":"I build clean, responsive websites and web apps with separated HTML, CSS, JavaScript, Python, PHP, and Node.js.",
+  "AI & RAG tools":"I build local AI assistants and multi-model pipelines using Ollama, Groq API, ChromaDB, and FastAPI.",
+  "Design & banners":"I create mobile-friendly web and ad banners across standard sizes for web, Google Ads, Meta, and LinkedIn."
+};
+
+const skills={
+  "Web development":"HTML, CSS, JavaScript, React, Node.js, Express, PHP, Flask, FastAPI, MySQL, MongoDB Atlas, Vercel & Railway.",
+  "AI & Machine Learning":"Ollama (Qwen 2.5, Llama 3), Groq API, Google AI Studio, Hybrid RAG (ChromaDB & BM25).",
+  "Design & Tools":"Responsive UI design, multi-platform ad banners (PNG/JPG/SVG), Git/GitHub, Linux/Bash, VS Code."
+};
+
+const projects=[
+  {title:"Softshelf",type:"Web",icon:"🗂️",color:"#9badff",text:"A B2B software marketplace directory featuring a route-map layout, category search, light/dark mode, seller dashboard, built-in inbox, and admin moderation queue.",link:"https://saas-eight-pink-79.vercel.app"},
+  {title:"Holiday Proof (Silent-Call Shield)",type:"AI",icon:"🛡️",color:"#8fe0c0",text:"A solo hackathon project for WeMakeDevs & AWS Builder Center Winter Hacks using a FastAPI backend, Groq API, and AWS S3 to detect scam calls and synthetic voice notes."},
+  {title:"BreachPoint / ScamLens",type:"AI",icon:"🔍",color:"#ffb4a2",text:"Cybersecurity hackathon build featuring a FastAPI intelligence engine, QR/URL phishing analyzer, and a local Llama 3 chatbot."},
+  {title:"ATTEND.TECH",type:"Web",icon:"📱",color:"#cdb4db",text:"Full-stack QR-based college attendance management system built with PHP, MySQL, Vanilla JS, and a PWA scanner (co-developed with katoayemi)."},
+  {title:"Local Hybrid RAG Assistant",type:"AI",icon:"🤖",color:"#a8dadc",text:"A personal RAG assistant powered by Qwen 2.5 via Ollama, ChromaDB, and BM25 integrated with an Ao language dictionary."},
+  {title:"BrightLearn Banners",type:"Design",icon:"🎓",color:"#ffd23f",text:"Complete web and ad banner campaign across 6 education topics in 20 standard sizes (Web, Google Ads, Meta, LinkedIn) delivered in PNG, JPG, and editable SVG."}
+];
+
+const $=id=>document.getElementById(id);
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.appendChild(e);return e};
+document.querySelectorAll("[data-me]").forEach(e=>e.textContent=me[e.dataset.me]);
+me.about.forEach(p=>el("p",p,$("about-copy")));
+document.title=me.name+" | Portfolio";
+function chips(box,names,pick){names.forEach((n,i)=>{const b=el("button",n,box);b.setAttribute("aria-pressed",!i);b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute("aria-pressed",c===b));pick(n)}});pick(names[0])}
+chips($("services"),Object.keys(services),n=>$("pitch").textContent=services[n]);
+for(const [k,v] of Object.entries(skills)){const d=el("details","",$("skilllist"));el("summary",k,d);el("p",v,d)}
+projects.forEach(p=>{const a=el("article","",$("projects"));a.dataset.type=p.type;const art=el("div",p.icon,a);art.className="art";art.style.setProperty("--c",p.color);const body=el("div","",a);el("h3",p.title,body);el("p",p.text,body);if(p.link){const l=el("a","Live demo →",body);l.href=p.link;l.target="_blank";l.rel="noopener noreferrer"}});
+chips($("filters"),["All",...new Set(projects.map(p=>p.type))],n=>[...$("projects").children].forEach(a=>a.hidden=n!=="All"&&a.dataset.type!==n));
+$("mail").href="mailto:"+me.email;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(me.email);$("status").textContent="Copied "+me.email}catch{$("status").textContent="Copy this address: "+me.email}};
+$("menu").onclick=()=>$("menu").setAttribute("aria-expanded",$("links").classList.toggle("open"));
+$("links").onclick=e=>{if(e.target.tagName==="A")$("links").classList.remove("open")};
+$("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+</script>
+</body>
+</html>
